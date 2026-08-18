@@ -1,10 +1,11 @@
 # fitness-app
 
-Progressive Web App, die Training und Ernährung kombiniert, angelehnt an MyFitnessPal (Ernährung) und Alpha Progression (Training). Tech-Stack: React + Vite + TypeScript, Supabase (Postgres, Auth, RLS).
+Progressive Web App, die Training und Ernährung kombiniert. Tech-Stack: React + Vite + TypeScript, Supabase (Postgres, Auth, RLS).
 
 ## Seiten
 
 - [Architecture](Architecture) — vollständiges Architekturkonzept: Datenbankschema, REST-API-Endpunkte, UI/UX-Konzept, OWASP-Checkliste
+- [Domain Model](Domain-Model) — Domänenmodell & ERD, live gepflegt bei jeder Schema-Änderung
 - [Phase 1 Design Spec](Phase-1-Design-Spec) — Grundgerüst & Security-Basis
 - [Phase 1 Implementation Plan](Phase-1-Implementation-Plan) — Task-für-Task-Plan zu Phase 1
 
