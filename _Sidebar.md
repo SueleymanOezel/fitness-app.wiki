@@ -7,3 +7,5 @@
 - [Phase 1 Implementation Plan](Phase-1-Implementation-Plan)
 - [Phase 2 Design Spec](Phase-2-Design-Spec)
 - [Phase 2 Implementation Plan](Phase-2-Implementation-Plan)
+- [Phase 3 Design Spec](Phase-3-Design-Spec)
+- [Phase 3 Implementation Plan](Phase-3-Implementation-Plan)
