@@ -11,3 +11,5 @@
 - [Phase 3 Implementation Plan](Phase-3-Implementation-Plan)
 - [Phase 4 Design Spec](Phase-4-Design-Spec)
 - [Phase 4 Implementation Plan](Phase-4-Implementation-Plan)
+- [Phase 5 Design Spec](Phase-5-Design-Spec)
+- [Phase 5 Plan 1 Fundament](Phase-5-Plan-1-Fundament)
