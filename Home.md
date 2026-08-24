@@ -12,6 +12,8 @@ Progressive Web App, die Training und Ernährung kombiniert. Tech-Stack: React +
 - [Phase 2 Implementation Plan](Phase-2-Implementation-Plan) — Task-für-Task-Plan zu Phase 2
 - [Phase 3 Design Spec](Phase-3-Design-Spec) — Trainingsbereich
 - [Phase 3 Implementation Plan](Phase-3-Implementation-Plan) — Task-für-Task-Plan zu Phase 3
+- [Phase 4 Design Spec](Phase-4-Design-Spec) — Körperbereich
+- [Phase 4 Implementation Plan](Phase-4-Implementation-Plan) — Task-für-Task-Plan zu Phase 4
 
 ## Status
 
@@ -25,4 +27,10 @@ Phase 3 ist **abgeschlossen und gegen die Produktionsinstanz verifiziert**: 873 
 
 **Bewusst offen gelassen:** keine Rückfrage vor dem Löschen von Plan oder Session; Bundle über der Warnschwelle (Code-Splitting gehört in Phase 5); eine Session ganz ohne Sätze schreibt `0` statt `null`; die Trainingsseiten sind noch ungestylt; nach dem letzten Zielsatz zeigt das Satzformular während der Pause „Satz 3 von 2".
 
-Nächste Phase: Körperbereich & Health-Integration (Körper-Dashboard, Gewicht, Umfänge, Fortschrittsfotos).
+Phase 4 (Körperbereich) ist gemerged (PR #26): Gewicht, fünf Umfänge und Körperfettanteil pro Tag, ein Dashboard mit aktuellen Werten und Veränderung, eine Verlaufsliste zum Korrigieren und Löschen sowie Fortschrittsfotos in einem privaten Storage-Bucket, sichtbar nur über kurzlebige signierte Links. Die Bilder verkleinert der Browser vor dem Hochladen, ohne zusätzliche Abhängigkeit. `profiles.aktuelles_gewicht` folgt automatisch dem Eintrag mit dem neuesten Datum — davon hängen Kalorienziel und Trainingskalorien ab.
+
+Die manuelle Verifikation gegen die Produktionsinstanz steht noch aus.
+
+**Bewusst offen gelassen:** `formatDate` steht wortgleich in drei Seiten; das Ändern des Datums beim Korrigieren kann einen anderen Eintrag desselben Tages überschreiben; das Foto-Löschen fragt nicht nach und hat keinen Schutz gegen Doppelklick.
+
+Nächste Phase: Analysebereich (interaktive Graphen über alle vier Bereiche, konfigurierbare Dashboards).
