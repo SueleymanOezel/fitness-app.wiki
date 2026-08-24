@@ -29,7 +29,7 @@ Phase 3 ist **abgeschlossen und gegen die Produktionsinstanz verifiziert**: 873 
 
 Phase 4 (Körperbereich) ist gemerged (PR #26): Gewicht, fünf Umfänge und Körperfettanteil pro Tag, ein Dashboard mit aktuellen Werten und Veränderung, eine Verlaufsliste zum Korrigieren und Löschen sowie Fortschrittsfotos in einem privaten Storage-Bucket, sichtbar nur über kurzlebige signierte Links. Die Bilder verkleinert der Browser vor dem Hochladen, ohne zusätzliche Abhängigkeit. `profiles.aktuelles_gewicht` folgt automatisch dem Eintrag mit dem neuesten Datum — davon hängen Kalorienziel und Trainingskalorien ab.
 
-Die manuelle Verifikation gegen die Produktionsinstanz steht noch aus.
+**Gegen die Produktionsinstanz verifiziert**, alle zehn Schritte grün: Kalorienziel folgt dem Gewicht, ein Eintrag mit früherem Datum lässt das Profilgewicht unverändert, das Löschen des neuesten Eintrags zieht es zurück, Fotos werden vor dem Hochladen von 3000×2000 auf 1600×1067 verkleinert, die signierte URL funktioniert und derselbe Pfad ohne Signatur wird abgewiesen, gelöschte Fotos verschwinden auch aus dem Bucket.
 
 **Bewusst offen gelassen:** `formatDate` steht wortgleich in drei Seiten; das Ändern des Datums beim Korrigieren kann einen anderen Eintrag desselben Tages überschreiben; das Foto-Löschen fragt nicht nach und hat keinen Schutz gegen Doppelklick.
 
