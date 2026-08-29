@@ -16,6 +16,7 @@ Progressive Web App, die Training und Ernährung kombiniert. Tech-Stack: React +
 - [Phase 4 Implementation Plan](Phase-4-Implementation-Plan) — Task-für-Task-Plan zu Phase 4
 - [Phase 5 Design Spec](Phase-5-Design-Spec) — Analysebereich
 - [Phase 5 Plan 1 Fundament](Phase-5-Plan-1-Fundament) — Task-für-Task-Plan zum Fundament plus drei Graphen
+- [Phase 5 Plan 2a Trainingsgraphen](Phase-5-Plan-2a-Trainingsgraphen) — Task-für-Task-Plan zu den restlichen sieben Trainingsgraphen
 
 ## Status
 
@@ -35,10 +36,10 @@ Phase 4 (Körperbereich) ist gemerged (PR #26): Gewicht, fünf Umfänge und Kör
 
 **Bewusst offen gelassen:** `formatDate` steht wortgleich in drei Seiten; das Ändern des Datums beim Korrigieren kann einen anderen Eintrag desselben Tages überschreiben; das Foto-Löschen fragt nicht nach und hat keinen Schutz gegen Doppelklick.
 
-Phase 5 (Analysebereich) ist zur Hälfte gemerged: **Plan 1** (PR #27) bringt das Fundament und die drei Standard-Graphen — je Bereich eine Unterseite `/analyse` mit Zeitraum-Umschalter, ein Häkchen am Graphen heftet ihn ans Dashboard, die Auswahl liegt im Profil. Enthalten sind T1 Trainingsfrequenz, E1 Kalorien pro Tag gegen Ziel und K1 Gewichtsverlauf mit zeitgewichteter Trendlinie. Die Dashboards zeigen fest 90 Tage und lösen keine Abfrage aus, solange nichts angehakt ist.
+Phase 5 (Analysebereich) ist mit zwei von drei Plänen gemerged. **Plan 1** (PR #27) bringt das Fundament — je Bereich eine Unterseite `/analyse` mit Zeitraum-Umschalter, ein Häkchen am Graphen heftet ihn ans Dashboard, die Auswahl liegt im Profil. Enthalten sind T1 Trainingsfrequenz, E1 Kalorien pro Tag gegen Ziel und K1 Gewichtsverlauf mit zeitgewichteter Trendlinie. **Plan 2a** (PR #33) bringt die restlichen sieben Trainingsgraphen: T2 Kraftverlauf je Übung (Epley 1RM), T3 Volumen je Übung, T4 bestes Satzgewicht, T5 Wiederholungen je Satz, T6 Volumen je Muskelgruppe, T7 Dauer/Kalorien je Session, T8 persönliche Rekorde. Die Dashboards zeigen fest 90 Tage und lösen keine Abfrage aus, solange nichts angehakt ist.
 
 Der Home-Bereich ist bewusst ausgenommen: die Startseite ist noch ein Platzhalter und die Tabelle für Trainings- und Ruhetage wird von keiner Stelle beschrieben, die geplanten Home-Graphen hätten also weder Dashboard noch Daten. Das wird ein eigenes Vorhaben.
 
-Die manuelle Verifikation von Plan 1 gegen die Produktionsinstanz steht noch aus. **Plan 2** mit den restlichen 16 Graphen ist noch nicht geschrieben.
+Die manuelle Verifikation von Plan 1 und Plan 2a gegen die Produktionsinstanz steht noch aus. **Plan 2b** (Ernährung) und **Plan 2c** (Körper) mit den restlichen neun Graphen sind noch nicht geschrieben.
 
-Nächster Schritt: manuelle Verifikation, danach Plan 2. Danach die Härtungsphase (vollständiger OWASP-Durchlauf, Penetration-Tests, PWA-Feinschliff).
+Nächster Schritt: manuelle Verifikation von Plan 1 und Plan 2a, danach Plan 2b/2c. Danach die Härtungsphase (vollständiger OWASP-Durchlauf, Penetration-Tests, PWA-Feinschliff).
