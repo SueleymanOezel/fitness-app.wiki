@@ -40,6 +40,6 @@ Phase 5 (Analysebereich) ist mit zwei von drei Plänen gemerged. **Plan 1** (PR 
 
 Der Home-Bereich ist bewusst ausgenommen: die Startseite ist noch ein Platzhalter und die Tabelle für Trainings- und Ruhetage wird von keiner Stelle beschrieben, die geplanten Home-Graphen hätten also weder Dashboard noch Daten. Das wird ein eigenes Vorhaben.
 
-Die manuelle Verifikation von Plan 1 und Plan 2a gegen die Produktionsinstanz steht noch aus. **Plan 2b** (Ernährung) und **Plan 2c** (Körper) mit den restlichen neun Graphen sind noch nicht geschrieben.
+Die manuelle Verifikation gegen die Produktionsinstanz ist für **beide** Pläne abgeschlossen (Plan 1 am 27.08.2026, Plan 2a am 29.08.2026, je alle Schritte grün). **Plan 2b** (Ernährung, E2–E6) und **Plan 2c** (Körper, K2–K5) sind bereits geschrieben, aber noch nicht umgesetzt.
 
-Nächster Schritt: manuelle Verifikation von Plan 1 und Plan 2a, danach Plan 2b/2c. Danach die Härtungsphase (vollständiger OWASP-Durchlauf, Penetration-Tests, PWA-Feinschliff).
+Nächster Schritt: Plan 2b und Plan 2c umsetzen. Danach die Härtungsphase (vollständiger OWASP-Durchlauf, Penetration-Tests, PWA-Feinschliff).
