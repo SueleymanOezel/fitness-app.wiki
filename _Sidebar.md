@@ -14,3 +14,4 @@
 - [Phase 5 Design Spec](Phase-5-Design-Spec)
 - [Phase 5 Plan 1 Fundament](Phase-5-Plan-1-Fundament)
 - [Phase 5 Plan 2a Trainingsgraphen](Phase-5-Plan-2a-Trainingsgraphen)
+- [Phase 5 Plan 2b Ernaehrungsgraphen](Phase-5-Plan-2b-Ernaehrungsgraphen)
