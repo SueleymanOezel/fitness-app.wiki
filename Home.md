@@ -18,6 +18,7 @@ Progressive Web App, die Training und Ernährung kombiniert. Tech-Stack: React +
 - [Phase 5 Plan 1 Fundament](Phase-5-Plan-1-Fundament) — Task-für-Task-Plan zum Fundament plus drei Graphen
 - [Phase 5 Plan 2a Trainingsgraphen](Phase-5-Plan-2a-Trainingsgraphen) — Task-für-Task-Plan zu den restlichen sieben Trainingsgraphen
 - [Phase 5 Plan 2b Ernaehrungsgraphen](Phase-5-Plan-2b-Ernaehrungsgraphen) — Task-für-Task-Plan zu den restlichen fünf Ernährungsgraphen
+- [Phase 5 Plan 2c Koerpergraphen](Phase-5-Plan-2c-Koerpergraphen) — Task-für-Task-Plan zu den restlichen vier Körpergraphen
 
 ## Status
 
@@ -37,10 +38,10 @@ Phase 4 (Körperbereich) ist gemerged (PR #26): Gewicht, fünf Umfänge und Kör
 
 **Bewusst offen gelassen:** `formatDate` steht wortgleich in drei Seiten; das Ändern des Datums beim Korrigieren kann einen anderen Eintrag desselben Tages überschreiben; das Foto-Löschen fragt nicht nach und hat keinen Schutz gegen Doppelklick.
 
-Phase 5 (Analysebereich) ist mit drei von vier Plänen gemerged. **Plan 1** (PR #27) bringt das Fundament — je Bereich eine Unterseite `/analyse` mit Zeitraum-Umschalter, ein Häkchen am Graphen heftet ihn ans Dashboard, die Auswahl liegt im Profil. Enthalten sind T1 Trainingsfrequenz, E1 Kalorien pro Tag gegen Ziel und K1 Gewichtsverlauf mit zeitgewichteter Trendlinie. **Plan 2a** (PR #33) bringt die restlichen sieben Trainingsgraphen: T2 Kraftverlauf je Übung (Epley 1RM), T3 Volumen je Übung, T4 bestes Satzgewicht, T5 Wiederholungen je Satz, T6 Volumen je Muskelgruppe, T7 Dauer/Kalorien je Session, T8 persönliche Rekorde. **Plan 2b** (PR #38) bringt die restlichen fünf Ernährungsgraphen: E2 Makro-Verteilung heute (Energie- statt Gramm-Anteile), E3 Makro-Verlauf, E4 Kalorien je Mahlzeiten-Abschnitt, E5 Wochenschnitt, E6 Kalorienbilanz (Aufnahme minus Trainingsverbrauch). Die Dashboards zeigen fest 90 Tage und lösen keine Abfrage aus, solange nichts angehakt ist.
+Phase 5 (Analysebereich) ist mit allen vier Plänen gemerged. **Plan 1** (PR #27) bringt das Fundament — je Bereich eine Unterseite `/analyse` mit Zeitraum-Umschalter, ein Häkchen am Graphen heftet ihn ans Dashboard, die Auswahl liegt im Profil. Enthalten sind T1 Trainingsfrequenz, E1 Kalorien pro Tag gegen Ziel und K1 Gewichtsverlauf mit zeitgewichteter Trendlinie. **Plan 2a** (PR #33) bringt die restlichen sieben Trainingsgraphen: T2 Kraftverlauf je Übung (Epley 1RM), T3 Volumen je Übung, T4 bestes Satzgewicht, T5 Wiederholungen je Satz, T6 Volumen je Muskelgruppe, T7 Dauer/Kalorien je Session, T8 persönliche Rekorde. **Plan 2b** (PR #38) bringt die restlichen fünf Ernährungsgraphen: E2 Makro-Verteilung heute (Energie- statt Gramm-Anteile), E3 Makro-Verlauf, E4 Kalorien je Mahlzeiten-Abschnitt, E5 Wochenschnitt, E6 Kalorienbilanz (Aufnahme minus Trainingsverbrauch). **Plan 2c** (PR #39) bringt die restlichen vier Körpergraphen: K2 Umfänge im Verlauf, K3 Änderungsrate (kg/Woche aus der K1-Trendlinie), K4 Gewicht über Kalorien (Wochenaggregate als Punktwolke), K5 Fortschrittsfotos als Zeitleiste. Damit stehen alle 19 geplanten Graphen. Die Dashboards zeigen fest 90 Tage und lösen keine Abfrage aus, solange nichts angehakt ist.
 
 Der Home-Bereich ist bewusst ausgenommen: die Startseite ist noch ein Platzhalter und die Tabelle für Trainings- und Ruhetage wird von keiner Stelle beschrieben, die geplanten Home-Graphen hätten also weder Dashboard noch Daten. Das wird ein eigenes Vorhaben.
 
-Die manuelle Verifikation gegen die Produktionsinstanz ist für **alle drei** Pläne abgeschlossen (Plan 1 am 27.08.2026, Plan 2a am 29.08.2026, Plan 2b am 04.09.2026, je alle Schritte grün). **Plan 2c** (Körper, K2–K5) ist bereits geschrieben, aber noch nicht umgesetzt.
+Die manuelle Verifikation gegen die Produktionsinstanz ist für **Plan 1, 2a und 2b** abgeschlossen (27.08.2026, 29.08.2026 bzw. 04.09.2026, je alle Schritte grün). **Plan 2c ist gemerged, die manuelle Verifikation steht noch aus.**
 
-Nächster Schritt: Plan 2c umsetzen. Danach die Härtungsphase (vollständiger OWASP-Durchlauf, Penetration-Tests, PWA-Feinschliff).
+Nächster Schritt: manuelle Verifikation von Plan 2c gegen Produktion. Danach die Härtungsphase (vollständiger OWASP-Durchlauf, Penetration-Tests, PWA-Feinschliff).
