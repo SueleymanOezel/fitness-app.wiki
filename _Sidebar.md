@@ -16,3 +16,7 @@
 - [Phase 5 Plan 2a Trainingsgraphen](Phase-5-Plan-2a-Trainingsgraphen)
 - [Phase 5 Plan 2b Ernaehrungsgraphen](Phase-5-Plan-2b-Ernaehrungsgraphen)
 - [Phase 5 Plan 2c Koerpergraphen](Phase-5-Plan-2c-Koerpergraphen)
+- [Phase 6 Design Spec](Phase-6-Design-Spec)
+- [Phase 6 Plan 1 Fundament](Phase-6-Plan-1-Fundament)
+- [Phase 6 Plan 2a Training](Phase-6-Plan-2a-Training)
+- [Phase 6 Plan 2b Ernaehrungsbereich](Phase-6-Plan-2b-Ernaehrungsbereich)

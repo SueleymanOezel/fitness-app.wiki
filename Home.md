@@ -19,6 +19,10 @@ Progressive Web App, die Training und Ernährung kombiniert. Tech-Stack: React +
 - [Phase 5 Plan 2a Trainingsgraphen](Phase-5-Plan-2a-Trainingsgraphen) — Task-für-Task-Plan zu den restlichen sieben Trainingsgraphen
 - [Phase 5 Plan 2b Ernaehrungsgraphen](Phase-5-Plan-2b-Ernaehrungsgraphen) — Task-für-Task-Plan zu den restlichen fünf Ernährungsgraphen
 - [Phase 5 Plan 2c Koerpergraphen](Phase-5-Plan-2c-Koerpergraphen) — Task-für-Task-Plan zu den restlichen vier Körpergraphen
+- [Phase 6 Design Spec](Phase-6-Design-Spec) — Design-System: Farb-Tokens, Kernkomponenten, Farbzuordnung für alle 19 Graphen, Struktur je Bereich
+- [Phase 6 Plan 1 Fundament](Phase-6-Plan-1-Fundament) — Task-für-Task-Plan zu Tailwind-Setup, Karte/Button/Chip, Navigation, Toast, Dialog
+- [Phase 6 Plan 2a Training](Phase-6-Plan-2a-Training) — Task-für-Task-Plan zur Umstellung aller sieben Trainingsseiten auf das neue Design
+- [Phase 6 Plan 2b Ernaehrungsbereich](Phase-6-Plan-2b-Ernaehrungsbereich) — Task-für-Task-Plan zur Umstellung von Dashboard, Eintragsliste und Barcode-/Produktsuche-Kette
 
 ## Status
 
@@ -44,4 +48,6 @@ Der Home-Bereich ist bewusst ausgenommen: die Startseite ist noch ein Platzhalte
 
 Die manuelle Verifikation gegen die Produktionsinstanz ist für **alle vier Pläne** abgeschlossen (27.08.2026, 29.08.2026, 04.09.2026 bzw. 05.09.2026, je alle Schritte grün). Der Analysebereich ist damit vollständig fertig.
 
-Nächster Schritt: die Härtungsphase (vollständiger OWASP-Durchlauf, Penetration-Tests, PWA-Feinschliff) — dafür existiert noch keine Spec/Plan.
+Phase 6 (Design) ist in Arbeit: ein komplettes visuelles Redesign für Training, Ernährung, Körper und die drei Analyse-Seiten nach dem Vorbild eines vom Nutzer bereitgestellten Referenzvideos — Karten statt Listenzeilen, eine feste dunkle Farbpalette, natives `<dialog>` für Popups, ein Toast-System für kurzlebige Rückmeldungen. Home bleibt bewusst außen vor (eigenes künftiges Vorhaben). **Plan 1** (PR #40) baut das Fundament: Tailwind CSS, die sechs wiederverwendbaren Design-Bausteine (Karte, Buttons, Chip, Navigation, Toast, Dialog). **Plan 2a** (PR #41) stellt alle sieben Trainingsseiten auf diese Bausteine um. **Plan 2b** (PR #42) stellt das Ernährungs-Dashboard, die Eintragsliste und die Barcode-/Produktsuche-Kette um — mit einer bewussten Umkehrung gegenüber Training: Schreibfehler bleiben hier inline statt Toast, weil die betroffenen Formulare in einem offen bleibenden Dialog liegen und ein Toast hinter einem offenen `<dialog>` unsichtbar wäre. Alle drei Pläne sind gemerged und gegen die volle Testsuite grün. **Plan 2c** (Körper) und **Plan 2d** (Analyse-Seiten) sind noch nicht geschrieben.
+
+Nächster Schritt: Plan 2c (Körperbereich im neuen Design) schreiben, danach Plan 2d (Analyse-Seiten), dann die Härtungsphase (vollständiger OWASP-Durchlauf, Penetration-Tests, PWA-Feinschliff) — dafür existiert noch keine Spec/Plan.
