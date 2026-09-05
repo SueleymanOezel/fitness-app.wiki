@@ -42,6 +42,6 @@ Phase 5 (Analysebereich) ist mit allen vier Plänen gemerged. **Plan 1** (PR #27
 
 Der Home-Bereich ist bewusst ausgenommen: die Startseite ist noch ein Platzhalter und die Tabelle für Trainings- und Ruhetage wird von keiner Stelle beschrieben, die geplanten Home-Graphen hätten also weder Dashboard noch Daten. Das wird ein eigenes Vorhaben.
 
-Die manuelle Verifikation gegen die Produktionsinstanz ist für **Plan 1, 2a und 2b** abgeschlossen (27.08.2026, 29.08.2026 bzw. 04.09.2026, je alle Schritte grün). **Plan 2c ist gemerged, die manuelle Verifikation steht noch aus.**
+Die manuelle Verifikation gegen die Produktionsinstanz ist für **alle vier Pläne** abgeschlossen (27.08.2026, 29.08.2026, 04.09.2026 bzw. 05.09.2026, je alle Schritte grün). Der Analysebereich ist damit vollständig fertig.
 
-Nächster Schritt: manuelle Verifikation von Plan 2c gegen Produktion. Danach die Härtungsphase (vollständiger OWASP-Durchlauf, Penetration-Tests, PWA-Feinschliff).
+Nächster Schritt: die Härtungsphase (vollständiger OWASP-Durchlauf, Penetration-Tests, PWA-Feinschliff) — dafür existiert noch keine Spec/Plan.
