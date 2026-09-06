@@ -22,3 +22,4 @@
 - [Phase 6 Plan 2b Ernaehrungsbereich](Phase-6-Plan-2b-Ernaehrungsbereich)
 - [Phase 6 Plan 2c Koerper](Phase-6-Plan-2c-Koerper)
 - [Phase 6 Plan 2d Analyse-Seiten](Phase-6-Plan-2d-Analyse-Seiten)
+- [Phase 6 Nachschaerfung Plan 1 Design-Tokens](Phase-6-Nachschaerfung-Plan-1-Design-Tokens)
