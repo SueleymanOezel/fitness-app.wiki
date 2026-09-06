@@ -21,3 +21,4 @@
 - [Phase 6 Plan 2a Training](Phase-6-Plan-2a-Training)
 - [Phase 6 Plan 2b Ernaehrungsbereich](Phase-6-Plan-2b-Ernaehrungsbereich)
 - [Phase 6 Plan 2c Koerper](Phase-6-Plan-2c-Koerper)
+- [Phase 6 Plan 2d Analyse-Seiten](Phase-6-Plan-2d-Analyse-Seiten)
