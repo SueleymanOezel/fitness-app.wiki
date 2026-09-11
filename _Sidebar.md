@@ -30,3 +30,7 @@
 - [Icon-System-Integration](Icon-System-Integration)
 - [P1 Layout-Haerten](P1-Layout-Haerten)
 - [P2 Kontrast + Uebersetzung](P2-Kontrast-Uebersetzung)
+- [Geraete-Filter](Geraete-Filter)
+- [Uebungsdetails](Uebungsdetails)
+- [Uebungs-Uebersetzung](Uebungs-Uebersetzung)
+- [Uebungsauswahl-Redesign](Uebungsauswahl-Redesign)

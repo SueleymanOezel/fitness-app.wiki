@@ -1,0 +1,25 @@
+# Übungsauswahl im Trainingsplan-Editor
+
+**Gemerged, deployed, live verifiziert — PR #60, Merge-Commit `9ea9a09`, Stand 11.09.2026.**
+
+**Nutzer-Beschwerde:** Beim Anlegen eines Tages mit Übungen zeigte die Übungsauswahl den Namen doppelt (einmal als Text, einmal im „Name hinzufügen"-Button) und weder Bild noch Beschreibung — unübersichtlich. Nutzer wollte sich am Bild-/Gerät-/Mehrfachauswahl-Muster einer Referenz-App orientieren (Name bewusst nirgends in Doku/Code/Commits genannt, siehe „Wettbewerber-Referenzen" in `CLAUDE.md`), plus alles in kg statt Pfund.
+
+**Fünf Referenz-Screenshots** liegen unter `G:\Code Projekte\fitness-app\20260911_025741000_iOS.png` bis `...025810000_iOS.png` (fünf Dateien, Zeitstempel 025741/025747/025757/025800/025810). Zeigen: (1–2) die Übungsauswahl mit Bild/Gerät/Mehrfachauswahl-Häkchen und sticky „Hinzufügen (N)"-Leiste, (3) eine Frage „Wie oft möchtest du trainieren?" mit 1×–7× pro Woche als Kacheln, (4) einen Schritt „Sonstiges" mit Plandauer (Wochen) und ausklappbaren Experteneinstellungen, (5) die Tag-Übersicht nach dem Anlegen mit Tag-Tabs, „...“-Menü, einer Körper-Silhouette (vermutlich trainierte Muskelgruppen hervorgehoben) und Buttons „Übungen hinzufügen"/„Importieren"/„Tag hinzufügen"/„Speichern".
+
+Bounded-Task (kein Spec/Plan, direkt per `superpowers:brainstorming`-Bounded-Pfad mit dem Nutzer abgestimmt, danach `superpowers:test-driven-development`). Ursprünglicher Wunsch war eigentlich größer (kompletter mehrstufiger Plan-Erstellungs-Assistent, siehe Screenshots 3–4) — bewusst in vier unabhängige Vorhaben zerlegt:
+1. **Übungsauswahl** (dieses Vorhaben) — erledigt.
+2. **Plan-Erstellungs-Assistent** (Name → Häufigkeit → Dauer/Experteneinstellungen, Screenshots 3–4) — noch nicht begonnen.
+3. **Tag-Übersicht** mit Muskel-Silhouette/„Importieren" (Screenshot 5) — noch nicht begonnen.
+4. **Pfund→kg** in den übersetzten Anleitungen — noch nicht begonnen, unabhängig von den ersten drei.
+
+**Umgesetzt in Worktree/Branch `worktree-uebungsauswahl-redesign`:** `ExercisePicker` (in `TrainingPlanEditPage.tsx`) komplett neu — Bild + Name einmal + „Gerät · Muskelgruppe"-Untertext, Mehrfachauswahl mit Häkchen (`aria-pressed`) statt Einzelklick-und-Schließen, sticky „Hinzufügen (N)"-Leiste, Liste sofort sichtbar (vorher: leer bis man tippt), gruppiert nach primärer Muskelgruppe ohne aktiven Filter. Drei neue geteilte Bausteine (`ExerciseFilterChips`, `exercise-filters.ts`, `ExerciseThumbnail`), `ExercisesPage.tsx` entsprechend refactored (verhaltensgleich). Tag-Zeile zeigt jetzt ebenfalls Bild + übersetzten Namen (`use-workout-plans.ts`s Embed liefert `name_de`/`bild_url` mit).
+
+**Echter Bug im eigenen Design gefunden und korrigiert, bevor er in die Review ging:** ursprünglich geplant war, die bestehende Einzel-Funktion `addExerciseToDay` je Auswahl sequentiell zu awaiten — beim eigenen Review festgestellt, dass das wegen React-Closure-Semantik NICHT reicht (jeder Aufruf hätte denselben veralteten `days`-Stand gesehen → doppelte `reihenfolge`-Werte). Stattdessen neue Hook-Funktion `addExercisesToDay(dayId, exerciseIds[])`, die alle `reihenfolge`-Werte aus einem einzigen Snapshot vor dem ersten Insert berechnet und alle Zeilen in einem Request schreibt. Eigene Hook-Tests prüfen genau diese Arithmetik (nicht nur den Mock).
+
+**Zwei unabhängige Reviews liefen sauber:** eigenes Review (Opus, `superpowers:requesting-code-review`) fand drei wichtige Funde — sticky Leiste fehlte tatsächlich, das Schließen-vor-Warten-Prinzip war versehentlich umgekehrt (Toast könnte hinter dem noch offenen Dialog verschwinden), `submitting`-State wurde nie zurückgesetzt — alle drei in einer Fix-Runde behoben (inkl. neuem Test für den Fehlerfall und einem Leerzustand-Hinweis „Keine Übungen gefunden."), danach erneut grün. Zusätzlich unabhängig von Codex (`gpt-5.6-sol`) gegengeprüft — „No actionable correctness regression was identified."
+
+**Stand: 875/875 Tests grün, Lint sauber, `tsc -b --noEmit` sauber, `npm run build` erfolgreich.** Keine Migration (nur Frontend/Hook-Änderungen, `name_de`/`bild_url` existieren bereits seit den Migrationen `0008`/`0009`).
+
+**Live-Verifikation abgeschlossen** (echter Chrome-Tab gegen Produktion — ein anfänglich weißer Bildschirm war nur eine gecachte alte `index.html` im Browser, nach Hard-Reload weg, keine echte Regression): Hash-Sanity-Check bestanden. Mit einem Wegwerf-Plan/-Tag geprüft: Übungsauswahl zeigt Bild + Namen einmal + Untertext, nach Muskelgruppe gruppiert, Filter-Chips wiederverwendet, sticky „Hinzufügen (N)"-Leiste. Zwei Übungen ausgewählt (Checkmark-Overlay + Zähler korrekt hochgezählt), „Hinzufügen (2)" geklickt: beide landen in Auswahlreihenfolge mit Bild + übersetztem Namen im Tag — die `addExercisesToDay`-Reihenfolge-Fix wirkt live korrekt. Konsole ohne Fehler. Wegwerf-Plan danach wieder gelöscht, Produktionsdaten unverändert.
+
+**Nächster Schritt:** eines der drei zurückgestellten Vorhaben oben auswählen (Nutzer hat noch keine Reihenfolge für 2–4 festgelegt) — siehe [Home](Home).
