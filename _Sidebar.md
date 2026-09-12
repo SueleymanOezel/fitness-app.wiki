@@ -34,3 +34,8 @@
 - [Uebungsdetails](Uebungsdetails)
 - [Uebungs-Uebersetzung](Uebungs-Uebersetzung)
 - [Uebungsauswahl-Redesign](Uebungsauswahl-Redesign)
+- [Plan-Erstellungs-Assistent](Plan-Erstellungs-Assistent)
+- [Tag-Muskel-Silhouette](Tag-Muskel-Silhouette)
+- [Aktive-Satz-Anzeige](Aktive-Satz-Anzeige)
+- [Sitzungs-Uebungen](Sitzungs-Uebungen)
+- [Motivations-Layer](Motivations-Layer)

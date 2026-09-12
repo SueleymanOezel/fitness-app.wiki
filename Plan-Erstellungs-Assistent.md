@@ -1,0 +1,17 @@
+# Plan-Erstellungs-Assistent
+
+**Gemerged, deployed, live verifiziert — PR #62, Merge-Commit `bacabba`, Stand 11.09.2026.**
+
+Zweiter Teil des Übungsauswahl-Folgewunsches (siehe [Uebungsauswahl-Redesign](Uebungsauswahl-Redesign)). Architektonisches Vorhaben (voller `superpowers:brainstorming`-Pfad). Spec: `docs/superpowers/specs/2026-09-11-plan-assistent-design.md`, Plan: `docs/superpowers/plans/2026-09-11-plan-assistent-plan.md`.
+
+**Umgesetzt per Subagent-Driven Development** in Worktree/Branch `worktree-plan-assistent`, sechs Tasks: additive Migration `0010` (`workout_plans.haeufigkeit_pro_woche` 1–7, `dauer_wochen` > 0, beide nullable), `useWorkoutPlans.createPlan`-Erweiterung (erzeugt Plan **und** die gewählte Anzahl leerer Trainingstage in einem einzigen Array-Insert — bewusst kein Loop über das bestehende `addDay`, das aus React-State liest und sonst dasselbe Closure-Problem reproduziert hätte, das beim Übungsauswahl-Redesign schon einmal gefunden wurde), `wochenAktiv`-Helfer (`src/lib/plan-alter.ts`), neue dreistufige Assistent-Seite (`TrainingPlanWizardPage.tsx`, ersetzt die bisherige Ein-Feld-Form), Dashboard-Reminder auf `TrainingPage.tsx` sobald ein Plan seine geplante Dauer erreicht hat (rein client-seitig aus `created_at` + `dauer_wochen`, kein Cron, kein Auto-Deaktivieren — Nutzer-Entscheidung im Brainstorming).
+
+**Finale Whole-Branch-Review (Opus) fand einen Important-Fund:** der Assistent war als einzige Seite der App ohne Zurück-Link nach draußen — plus mehrere Minor-Funde, alle in einer gebündelten Fix-Welle behoben: Zurück-Link ergänzt, deutscher Singular/Plural-Fehler („seit 1 Wochen" → „seit 1 Woche") korrigiert, Doppelklick-Schutz auf „Plan erstellen", `wochenAktiv` nur noch einmal pro Render berechnet. Scoped Re-Review bestätigte alle vier ADDRESSED. Vier weitere Minor-Funde bewusst zurückgestellt (kein Rollback bei fehlgeschlagenem Tage-Insert — laut Spec so vorgesehen; Eingabefeld-Ergonomie bei der Plandauer; eine Spec/Plan-Inkonsistenz beim „Weiter"-Button in Schritt 1; der Reminder misst ab `created_at`, nicht ab (Re-)Aktivierung — ebenfalls Spec-Entscheidung).
+
+**Stand: 906/906 Tests grün**, Lint sauber, `tsc -b --noEmit` sauber, `npm run build` erfolgreich. Migration `0010` lief automatisch mit dem Merge gegen Produktion.
+
+**Live-Verifikation im echten, eingeloggten Chrome-Tab gegen Produktion:** kompletter Assistent durchgeklickt (Wegwerf-Testplan, 3× pro Woche, Standard-Plandauer) — landet direkt im bestehenden Plan-Editor mit genau drei Tagen „Tag 1"/„Tag 2"/„Tag 3" in korrekter Reihenfolge, bestätigt den Batch-Insert unter echten RLS-Bedingungen. Aktivierter frischer Plan zeigt auf `/training` korrekt **keinen** Reminder (negative Probe). Der positive Reminder-Fall ist über 7 automatisierte Tests mit echter Datumsarithmetik abgedeckt (nicht gemockt), nicht live geprüft (hätte einen Service-Role-Eingriff in Produktionsdaten erfordert). Testplan danach gelöscht, Produktionsdaten unverändert. Konsole ohne Fehler.
+
+**Hinweis für künftige Worktree-Sessions:** Vitest hat standardmäßig kein `.claude/`-Verzeichnis in seinen Exclude-Patterns — ein liegen gebliebener Worktree unter `.claude/worktrees/` wird beim nächsten `npm test` im Hauptcheckout mit eingesammelt und verdoppelt/verfälscht die Testergebnisse. Nach Merge einer Subagent-Driven-Development-Session den Worktree zeitnah entfernen.
+
+Dritter Teil desselben Folgewunsches: [Tag-Muskel-Silhouette](Tag-Muskel-Silhouette).

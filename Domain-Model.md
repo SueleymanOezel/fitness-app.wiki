@@ -31,12 +31,14 @@ erDiagram
 
     exercises ||--o{ workout_plan_day_exercises : "referenziert"
     exercises ||--o{ workout_session_sets : "referenziert"
+    exercises ||--o{ workout_session_exercises : "referenziert"
 
     workout_plans ||--o{ workout_plan_days : "gliedert sich in"
     workout_plan_days ||--o{ workout_plan_day_exercises : "enthält"
     workout_plan_days ||--o{ workout_sessions : "wird durchgeführt in"
 
     workout_sessions ||--o{ workout_session_sets : "enthält"
+    workout_sessions ||--o{ workout_session_exercises : "enthält"
 
     profiles {
         uuid id PK "= auth.users.id"
@@ -102,6 +104,8 @@ erDiagram
         uuid user_id FK
         text name
         boolean aktiv
+        int haeufigkeit_pro_woche
+        int dauer_wochen
     }
 
     workout_plan_days {
@@ -128,6 +132,16 @@ erDiagram
         timestamptz gestartet_am
         timestamptz beendet_am
         numeric gesamt_kalorien
+    }
+
+    workout_session_exercises {
+        uuid id PK
+        uuid workout_session_id FK
+        uuid exercise_id FK
+        int reihenfolge
+        int ziel_saetze
+        int ziel_wiederholungen
+        int pausenzeit_sekunden
     }
 
     workout_session_sets {
@@ -186,11 +200,13 @@ erDiagram
 - `profiles.geschlecht/aktivitaetslevel/ziel/ziel_delta_kcal` speisen die Mifflin-St-Jeor-Berechnung des Kalorienziels (`src/lib/nutrition-goal.ts`); `taegliches_kalorienziel` überschreibt die Berechnung, wenn gesetzt. `products.barcode` hat seit Phase 2 einen Unique-Index für nicht-null-Werte (`products_barcode_unique`).
 - `profiles.mahlzeit_1_name` bis `_6_name` benennen sechs feste Mahlzeiten-Slots; `food_entries.mahlzeit` verweist als stabile Nummer 1–6 darauf und ist `null`, solange ein Eintrag keinem Abschnitt zugeordnet ist. Bewusst keine Array-Positionen: Beim Entfernen eines Abschnitts würden sonst alle nachfolgenden Einträge still auf den falschen Abschnitt zeigen.
 - `workout_plan_days` gibt einem Trainingsplan mehrere benannte Tage (z. B. „Push"/„Pull"/„Legs"); `workout_plan_day_exercises` hängt an einem Tag statt direkt am Plan, `workout_sessions.workout_plan_day_id` verweist auf den konkreten trainierten Tag. Welcher Tag als Nächstes ansteht, ergibt sich zur Laufzeit aus dem zuletzt **abgeschlossenen** Tag desselben Plans (Rotation, keine eigene Spalte) — kein Kalender beteiligt.
+- `workout_plans.haeufigkeit_pro_woche` (1–7) und `dauer_wochen` (Migration `0010`) kommen aus dem Plan-Erstellungs-Assistenten (`TrainingPlanWizardPage.tsx`) und sind beide nullable — ältere oder ohne Assistenten angelegte Pläne haben sie nicht. `haeufigkeit_pro_woche` bestimmt einmalig, wie viele leere `workout_plan_days` beim Erstellen entstehen (`Tag 1`…`Tag N`, ein einziger Array-Insert, siehe `useWorkoutPlans.createPlan`); danach hat die Spalte keine weitere Funktion. `dauer_wochen` treibt einen rein client-seitig berechneten Hinweis auf `TrainingPage` (`wochenAktiv` in `src/lib/plan-alter.ts`), sobald ein Plan mindestens so viele Wochen seit `created_at` aktiv ist — keine Automatik, kein Cron, kein Auto-Deaktivieren.
 - `gesamt_kalorien` in `workout_sessions` wird einmalig bei „Training abschließen" berechnet (MET-Durchschnitt über alle Sätze × `profiles.aktuelles_gewicht` × Dauer) und danach nicht rückwirkend neu berechnet, auch wenn sich der MET-Wert einer verwendeten Übung später ändert.
 - `exercises.met_wert` stammt beim Import aus einer Zuordnung Kategorie → MET (`src/lib/met-categories.ts`), nicht aus einem Wert je Übung. Importierte Zeilen tragen `created_by = null` und unterscheiden sich dadurch von selbst angelegten Übungen.
-- `exercises.anleitung` (Schritt-für-Schritt-Sätze) und `exercises.schwierigkeitsgrad` (`beginner`/`intermediate`/`expert`) kommen seit Migration `0008` ebenfalls aus dem Import; beide sind nullable (5 der 873 importierten Übungen haben keine Instructions in der Quelle). Übersetzung ins Deutsche passiert im Frontend (`src/lib/level-labels.ts` für den Schwierigkeitsgrad) mit Fallback auf den Rohwert.
-- `exercises.name_de` und `exercises.anleitung_de` (Migration `0009`) enthalten die deutsche Übersetzung von `name`/`anleitung`, befüllt durch das manuell auszuführende `scripts/translate-exercises.ts` (DeepL API, kein UI-Trigger, wiederaufnehmbar über den DB-Zustand). Beide sind nullable und gelten nur für importierte Übungen (`created_by is null`) — eigene Übungen bleiben unübersetzt. Frontend zeigt `name_de ?? name` / `anleitung_de ?? anleitung` mit Fallback auf Englisch. Drei Stellen (`WorkoutSessionPage.tsx`, `TrainingHistoryDetailPage.tsx`, die Legenden der Trainingsanalyse-Charts) lesen den Namen noch aus einem eigenen, `name_de`-losen Embed — bewusst zurückgestelltes Folgevorhaben (die vierte ursprünglich betroffene Stelle, die Tag-Zeile im Plan-Editor, wurde beim [Übungsauswahl-Redesign](Uebungsauswahl-Redesign) miterledigt), siehe [Home](Home).
+- `exercises.anleitung` (Schritt-für-Schritt-Sätze) und `exercises.schwierigkeitsgrad` (`beginner`/`intermediate`/`expert`) kommen seit Migration `0008` ebenfalls aus dem Import; beide sind nullable (5 der 873 importierten Übungen haben keine Instructions in der Quelle). Übersetzung ins Deutsche passiert im Frontend (`src/lib/level-labels.ts` für den Schwierigkeitsgrad, analog zu Muskelgruppen/Geräten) mit Fallback auf den Rohwert — kein DB-Constraint.
+- `exercises.name_de` und `exercises.anleitung_de` (Migration `0009`) enthalten die deutsche Übersetzung von `name`/`anleitung`, befüllt durch das manuell auszuführende `scripts/translate-exercises.ts` (DeepL API, kein UI-Trigger, wiederaufnehmbar über den DB-Zustand). Beide sind nullable und gelten nur für importierte Übungen (`created_by is null`) — eigene Übungen bleiben unübersetzt. Frontend zeigt `name_de ?? name` / `anleitung_de ?? anleitung` mit Fallback auf Englisch.
 - `workout_plan_day_exercises` hat einen Unique-Index auf `(workout_plan_day_id, exercise_id)` — dieselbe Übung kann in einem Tag nur einmal vorkommen, sonst teilen sich zwei Zeilen im Live-Training eine `exercise_id` (gemeinsame Satzzählung, falsche `satz_nummer`).
+- `workout_session_exercises` (Migration `0011`) ist eine einmalige Momentaufnahme der Tages-Übungen zum Zeitpunkt der Sitzungserstellung — kopiert nur beim Neuanlegen einer Sitzung, nicht beim Fortsetzen einer bereits offenen (siehe `RESUME_WINDOW_HOURS` in `use-workout-session.ts`). Übungen lassen sich während der Sitzung hinzufügen/entfernen, ohne dass sich das auf `workout_plan_day_exercises` auswirkt; `workout_session_sets.exercise_id` bleibt davon unabhängig, weshalb die Trainingshistorie unverändert bleibt. Gleicher Unique-Index wie beim Plan-Pendant: `(workout_session_id, exercise_id)`.
 - `workout_sessions.workout_plan_day_id` ist `on delete set null`: eine abgeschlossene Session ist die Aufzeichnung des tatsächlich Trainierten und überlebt das Umbauen oder Löschen des Plans — sie verliert nur ihre Beschriftung.
 - Genau ein Plan je Nutzer ist aktiv. Das Umschalten macht die Funktion `activate_workout_plan(plan_id uuid)` in **einem** Statement (`security invoker`, prüft die Eigentümerschaft selbst); zwei Requests aus dem Client konnten dazwischen scheitern und gar keinen aktiven Plan hinterlassen.
 - `workout_session_sets.satz_nummer` ist eine reine Reihenfolge-Nummer über **alle** Sätze einer Übung, Aufwärmsätze eingeschlossen. Die Zählung „Satz 1 von 3" wird in der Oberfläche aus den Sätzen mit `ist_aufwaermsatz = false` abgeleitet; die Datenbank nummeriert nichts um, wenn ein Aufwärmsatz dazwischen liegt.
@@ -212,11 +228,17 @@ erDiagram
 - Fotolinks werden nie gespeichert. `body_photos.foto_url` hält den Objektpfad im privaten Bucket; die Analyse signiert ihn beim Laden gebündelt für eine Stunde, wie die Fotoseite.
 - K5 beschriftet ein Foto mit dem Gewicht **desselben** Tages. `body_metrics` hat je Nutzer und Tag höchstens eine Zeile (`unique (user_id, datum)`), die Zuordnung ist damit eindeutig; ein Foto ohne Wiegung an diesem Tag bleibt sichtbar und trägt kein Gewicht.
 - K3 leitet die Änderungsrate aus derselben Trendlinie ab, die K1 zeichnet (zeitgewichteter EWMA, Halbwertszeit sieben Tage), nicht aus den Rohgewichten.
-- Quelle: `supabase/migrations/0001_initial_schema.sql` (Stand Phase 2 + Mahlzeiten-Abschnitte + Phase 3 (Trainingsbereich) + Analysefelder, inkl. `0002_nutrition_profile_fields.sql`, `0003_meal_sections.sql`, `0004_training_days.sql`, `0005_analysis_fields.sql`, `0006_body_photos_bucket.sql`, `0007_analyse_auswahl.sql`, `0008_exercise_details.sql` und `0009_exercise_translations.sql`).
+- Quelle: `supabase/migrations/0001_initial_schema.sql` (Stand Phase 2 + Mahlzeiten-Abschnitte + Phase 3 (Trainingsbereich) + Analysefelder, inkl. `0002_nutrition_profile_fields.sql`, `0003_meal_sections.sql`, `0004_training_days.sql`, `0005_analysis_fields.sql`, `0006_body_photos_bucket.sql`, `0007_analyse_auswahl.sql`, `0008_exercise_details.sql`, `0009_exercise_translations.sql`, `0010_plan_assistent.sql` und `0011_workout_session_exercises.sql`).
 
 ## Home-Bereich (Home-Dashboard, H1–H3)
 
 - **Keine neue Migration.** `day_status` und `health_sync_data` bleiben ungenutzte Tabellen — Trainingstag/Restday wird live aus `workout_sessions.beendet_am` abgeleitet (`aktivitaetsraster` in `src/lib/analysis/home-charts.ts`), nicht aus einer vorab gepflegten Kalendertabelle.
 - `useHomeAnalysis(userId, zeitraum)` schreibt keine eigene Abfrage — komponiert stattdessen `useTrainingAnalysis`/`useNutritionAnalysis`/`useBodyAnalysis` und reicht deren `sessions`/`entries`/`rows` durch. Bewusste Folge (wie bei Plan 2c/K1-K5 schon dokumentiert): sobald ein Home-Graph angehakt ist, feuern alle Abfragen, die die drei Bereichs-Hooks je einzeln schon auslösen — kein neuer Verzweigungscode im Hook selbst.
 - H1 (Aktivitätsraster) und H2 (Wochen-Kurzform) sind reine Listen-/Grid-Ansichten, kein Recharts. H3 (Trends) ist der einzige Home-Graph mit Recharts (zwei Sparklines: Gewichtstrend aus `gewichtsTrend(rows)`, Kalorien aus `kalorienJeTag(entries)`), Farben literal aus `chart-colors.ts` wie bei allen anderen Graphen seit Plan 2d.
-- Die Dashboard-Statuskarten (Kalorien heute, aktiver Trainingstag, Gewichtsänderung) sind **kein** Teil der Analyse-Registry — sie lesen direkt aus `useProfile`/`useFoodEntries`/`useActiveTrainingDay`/`useBodyMetrics`, unabhängig davon, ob ein Home-Graph angehakt ist.
+- Die Dashboard-Statuskarten (Kalorien heute, aktiver Trainingstag, Gewichtsänderung, Streak) sind **kein** Teil der Analyse-Registry — sie lesen direkt aus `useProfile`/`useFoodEntries`/`useActiveTrainingDay`/`useBodyMetrics`/`useTrainingStreak`, unabhängig davon, ob ein Home-Graph angehakt ist.
+
+## Motivations-Layer (PR-Tracking, Streak, Abschluss-Screen)
+
+- **Keine neue Migration.** Streak (`aktuellerStreak` in `src/lib/streak.ts`) und neue persönliche Rekorde (`neuePersoenlicheRekorde` in `training-charts.ts`) werden vollständig aus bestehenden Spalten berechnet.
+- Streak zählt **Kalendertage** mit mindestens einer abgeschlossenen Session, dieselbe Definition wie `aktivitaetsraster`s „Trainingstag" — bewusste Nutzerentscheidung gegen wochenbasiertes Zählen.
+- `ermittleNeueRekorde` (in `use-workout-session.ts`) vergleicht das beste geschätzte 1RM (Epley) der gerade abgeschlossenen Session je Übung gegen das beste 1RM aus jeder anderen Session desselben Nutzers — paginiert über `seitenweiseLaden`, RLS auf `workout_session_sets` übernimmt die Ownership-Prüfung ohne eigene Session-ID-Vorabfrage.
