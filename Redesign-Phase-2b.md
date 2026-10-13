@@ -1,6 +1,6 @@
 # Redesign Phase 2b — Trainings-Session + Abschluss-Screen
 
-**Gemerged — PR #75, Merge-Commit `b1e5faf`, Stand 13.10.2026. Deploy und Live-Verifikation stehen noch aus.**
+**Gemerged und deployed — PR #75, Merge-Commit `b1e5faf`, Stand 13.10.2026 (Live-Hash `index-CNRWor3b.js`, kein GSAP im Start-Chunk).**
 
 Zweiter Teil von Phase 2 des [Redesigns](Redesign-Fundament), baut auf [Phase 2a](Redesign-Phase-2a) auf. Spec: `docs/superpowers/specs/2026-10-13-session-abschluss-2b-design.md`, Plan: `docs/superpowers/plans/2026-10-13-session-abschluss-2b-plan.md`.
 

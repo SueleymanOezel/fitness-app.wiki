@@ -48,6 +48,7 @@ Progressive Web App, die Training und Ernährung kombiniert. Tech-Stack: React +
 - [Redesign Fundament](Redesign-Fundament) — Motion-System (GSAP lazy, Reduced Motion), Nav-Abstand, animierter Dialog
 - [Redesign Phase 2a](Redesign-Phase-2a) — einheitliches Tap-Feedback über Pressable, ESLint-Regel, Nav-Abstand auf allen Seiten, Zahlen-Typografie
 - [Redesign Phase 2b](Redesign-Phase-2b) — Trainings-Session und Abschluss-Screen: Satz-Tabelle, Daumenzone, Feier-Sequenz, deutsche Übungsnamen
+- [Redesign Phase 2c](Redesign-Phase-2c) — Übungskatalog und Übungsauswahl: einklappbarer Filter auf dem Handy, Suche oben, Unterzeilen, gestaffelte Listen
 
 ## Status
 
@@ -87,6 +88,6 @@ Danach begann eine **Wettbewerbsanalyse** (Feature-Lücken-Recherche gegen eine 
 
 Punkt 4 der Wettbewerbsanalyse ist mit [Muskel-Fokus (T9)](Muskel-Fokus) (PR #67) erledigt. Danach folgten Sicherheits- und Tooling-Arbeiten: der [Barcode-Produkte-RLS-Fix](Barcode-Produkte-RLS) (Migration `0012`) und die [Konto-Löschung](Konto-Loeschung) (PR #68, Migration `0013`, Edge Function), beide gegen Produktion verifiziert.
 
-Ein dritter **impeccable-Critique** (23.09.2026, 18/40) führte zu einem **visuellen & Interaktions-Redesign** mit GSAP-Motion: [Phase 1 Fundament](Redesign-Fundament) (PR #73) und [Phase 2a Gemeinsame Bausteine](Redesign-Phase-2a) (PR #74, einheitliches Tap-Feedback für alle Buttons und Links) sind gemerged, deployed und live verifiziert; [Phase 2b Trainings-Session + Abschluss-Screen](Redesign-Phase-2b) (PR #75) ist gemerged.
+Ein dritter **impeccable-Critique** (23.09.2026, 18/40) führte zu einem **visuellen & Interaktions-Redesign** mit GSAP-Motion: [Phase 1 Fundament](Redesign-Fundament) (PR #73) und [Phase 2a Gemeinsame Bausteine](Redesign-Phase-2a) (PR #74, einheitliches Tap-Feedback für alle Buttons und Links) sind gemerged, deployed und live verifiziert; [Phase 2b Trainings-Session + Abschluss-Screen](Redesign-Phase-2b) (PR #75) und [Phase 2c Übungskatalog und Übungsauswahl](Redesign-Phase-2c) (PR #76) sind gemerged und deployed.
 
 **Noch offen:** Redesign Phase 2b (Trainings-Session + Abschluss-Screen), 2c (Übungskatalog/-Picker), 2d (Home-Dashboard), danach „Vorhaben B" (reine Logik-Fixes: `lang="de"`, stille Validierung im Plan-Assistenten, Dezimal-Locale, Übersetzungs-Leck, unbehandelte Routen). Aus der Wettbewerbsanalyse sind die Punkte 1/2/3/6 noch nicht priorisiert. Danach Phase 7 (Härtung: OWASP-Durchlauf, Penetration-Tests, PWA-Feinschliff).

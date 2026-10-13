@@ -45,3 +45,4 @@
 - [Redesign Fundament](Redesign-Fundament)
 - [Redesign Phase 2a](Redesign-Phase-2a)
 - [Redesign Phase 2b](Redesign-Phase-2b)
+- [Redesign Phase 2c](Redesign-Phase-2c)
