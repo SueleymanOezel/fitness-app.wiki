@@ -42,6 +42,11 @@ Progressive Web App, die Training und Ernährung kombiniert. Tech-Stack: React +
 - [Aktive-Satz-Anzeige](Aktive-Satz-Anzeige) — Liste bereits erfasster Sätze der offenen Übung während des Live-Trainings
 - [Sitzungs-Uebungen](Sitzungs-Uebungen) — Übungen während einer laufenden Trainingseinheit hinzufügen/entfernen, ohne den Plan zu verändern
 - [Motivations-Layer](Motivations-Layer) — Abschluss-Screen mit neuen persönlichen Rekorden und Trainings-Streak, plus Streak-Karte auf dem Home-Dashboard
+- [Muskel-Fokus (T9)](Muskel-Fokus) — Silhouette mit Farbverlauf: wie oft jede Muskelzone im Zeitraum trainiert wurde
+- [Barcode-Produkte RLS](Barcode-Produkte-RLS) — Produkte mit Barcode sind für niemanden mehr direkt änderbar, Korrekturen legen eine Kopie an
+- [Konto-Loeschung](Konto-Loeschung) — DSGVO-Konto-Löschung inkl. Storage-Dateien per Edge Function
+- [Redesign Fundament](Redesign-Fundament) — Motion-System (GSAP lazy, Reduced Motion), Nav-Abstand, animierter Dialog
+- [Redesign Phase 2a](Redesign-Phase-2a) — einheitliches Tap-Feedback über Pressable, ESLint-Regel, Nav-Abstand auf allen Seiten, Zahlen-Typografie
 
 ## Status
 
@@ -79,4 +84,8 @@ Beim Live-Test der Übungs-Übersetzung fiel dem Nutzer ein Problem in der Übun
 
 Danach begann eine **Wettbewerbsanalyse** (Feature-Lücken-Recherche gegen eine nicht namentlich genannte Referenz-App, siehe „Wettbewerber-Referenzen" in `CLAUDE.md`) mit sechs identifizierten Punkten, vom Nutzer priorisiert. Umgesetzt bisher: [Aktive-Satz-Anzeige](Aktive-Satz-Anzeige) (PR #64, Punkt „aktive Satz-Anzeige während des Trainings") und [Motivations-Layer](Motivations-Layer) (PR #66, Punkt 5 — PR-Tracking, Streak, Abschluss-Screen als ein zusammenhängendes Vorhaben). Dazwischen, außerhalb der Prioritätenliste, kam ein eigenständiger Nutzer-Wunsch: [Sitzungs-Uebungen](Sitzungs-Uebungen) (PR #65, Übungen während einer laufenden Trainingseinheit ändern, ohne den Plan zu beeinflussen).
 
-**Noch offen:** aus der Wettbewerbsanalyse-Liste ist nur noch Punkt 4 (Muscle Focus/Neglect über die Trainingshistorie — die bestehende Tag-Muskel-Silhouette zeigt bisher nur den heutigen Tag) unbearbeitet, dazu die Punkte 1/2/3/6 (intelligenterer Plan-Generator, Progressions-Empfehlungen, Übungsvideos, praktische Rechner/Equipment-Profile/RIR-Konzepte), für die noch keine Priorisierung getroffen wurde. Danach steht weiterhin Phase 7 (Härtung: vollständiger OWASP-Durchlauf, Penetration-Tests, PWA-Feinschliff) an — dafür existiert noch keine Spec/Plan.
+Punkt 4 der Wettbewerbsanalyse ist mit [Muskel-Fokus (T9)](Muskel-Fokus) (PR #67) erledigt. Danach folgten Sicherheits- und Tooling-Arbeiten: der [Barcode-Produkte-RLS-Fix](Barcode-Produkte-RLS) (Migration `0012`) und die [Konto-Löschung](Konto-Loeschung) (PR #68, Migration `0013`, Edge Function), beide gegen Produktion verifiziert.
+
+Ein dritter **impeccable-Critique** (23.09.2026, 18/40) führte zu einem **visuellen & Interaktions-Redesign** mit GSAP-Motion: [Phase 1 Fundament](Redesign-Fundament) (PR #73) und [Phase 2a Gemeinsame Bausteine](Redesign-Phase-2a) (PR #74, einheitliches Tap-Feedback für alle Buttons und Links) sind gemerged, deployed und live verifiziert.
+
+**Noch offen:** Redesign Phase 2b (Trainings-Session + Abschluss-Screen), 2c (Übungskatalog/-Picker), 2d (Home-Dashboard), danach „Vorhaben B" (reine Logik-Fixes: `lang="de"`, stille Validierung im Plan-Assistenten, Dezimal-Locale, Übersetzungs-Leck, unbehandelte Routen). Aus der Wettbewerbsanalyse sind die Punkte 1/2/3/6 noch nicht priorisiert. Danach Phase 7 (Härtung: OWASP-Durchlauf, Penetration-Tests, PWA-Feinschliff).

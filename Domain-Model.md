@@ -11,7 +11,7 @@ Lebendes Dokument — bei jeder neuen Migration (`supabase/migrations/*.sql`) hi
 - **Kalender** — `day_status`
 - **Health-Sync** — `health_sync_data`
 
-Jede Tabelle (außer `profiles`, das per Trigger `handle_new_user` automatisch angelegt wird) hat Row-Level-Security: Nutzer sehen/ändern ausschließlich eigene Zeilen (`user_id = auth.uid()`), mit Ausnahme der geteilten Community-Tabellen `products` und `exercises` (für alle authentifizierten Nutzer lesbar, aber nur vom Ersteller änderbar).
+Jede Tabelle (außer `profiles`, das per Trigger `handle_new_user` automatisch angelegt wird) hat Row-Level-Security: Nutzer sehen/ändern ausschließlich eigene Zeilen (`user_id = auth.uid()`), mit Ausnahme der geteilten Community-Tabellen `products` und `exercises` (für alle authentifizierten Nutzer lesbar, aber nur vom Ersteller änderbar). Bei `products` gilt das seit Migration `0012` nur noch für Zeilen ohne Barcode — eine Zeile mit Barcode ist geteilte Community-Referenz (Open-Food-Facts-Cache oder eine manuell erfasste, aber barcode-tragende Zeile) und lässt sich von niemandem mehr ändern oder löschen, unabhängig von `created_by`; eine Korrektur legt stattdessen immer eine eigene Kopie ohne Barcode an (`src/lib/product-edit.ts`). Seit Migration `0013` setzt das Löschen eines Kontos `created_by` auf `products` und `exercises` auf `null`, statt die Löschung zu blockieren oder die geteilte Zeile zu entfernen — beide Tabellen überleben unverändert.
 
 ## ERD
 
@@ -228,7 +228,7 @@ erDiagram
 - Fotolinks werden nie gespeichert. `body_photos.foto_url` hält den Objektpfad im privaten Bucket; die Analyse signiert ihn beim Laden gebündelt für eine Stunde, wie die Fotoseite.
 - K5 beschriftet ein Foto mit dem Gewicht **desselben** Tages. `body_metrics` hat je Nutzer und Tag höchstens eine Zeile (`unique (user_id, datum)`), die Zuordnung ist damit eindeutig; ein Foto ohne Wiegung an diesem Tag bleibt sichtbar und trägt kein Gewicht.
 - K3 leitet die Änderungsrate aus derselben Trendlinie ab, die K1 zeichnet (zeitgewichteter EWMA, Halbwertszeit sieben Tage), nicht aus den Rohgewichten.
-- Quelle: `supabase/migrations/0001_initial_schema.sql` (Stand Phase 2 + Mahlzeiten-Abschnitte + Phase 3 (Trainingsbereich) + Analysefelder, inkl. `0002_nutrition_profile_fields.sql`, `0003_meal_sections.sql`, `0004_training_days.sql`, `0005_analysis_fields.sql`, `0006_body_photos_bucket.sql`, `0007_analyse_auswahl.sql`, `0008_exercise_details.sql`, `0009_exercise_translations.sql`, `0010_plan_assistent.sql` und `0011_workout_session_exercises.sql`).
+- Quelle: `supabase/migrations/0001_initial_schema.sql` (Stand Phase 2 + Mahlzeiten-Abschnitte + Phase 3 (Trainingsbereich) + Analysefelder, inkl. `0002_nutrition_profile_fields.sql`, `0003_meal_sections.sql`, `0004_training_days.sql`, `0005_analysis_fields.sql`, `0006_body_photos_bucket.sql`, `0007_analyse_auswahl.sql`, `0008_exercise_details.sql` und `0009_exercise_translations.sql`).
 
 ## Home-Bereich (Home-Dashboard, H1–H3)
 
