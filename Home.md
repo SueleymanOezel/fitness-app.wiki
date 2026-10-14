@@ -50,6 +50,7 @@ Progressive Web App, die Training und Ernährung kombiniert. Tech-Stack: React +
 - [Redesign Phase 2b](Redesign-Phase-2b) — Trainings-Session und Abschluss-Screen: Satz-Tabelle, Daumenzone, Feier-Sequenz, deutsche Übungsnamen
 - [Redesign Phase 2c](Redesign-Phase-2c) — Übungskatalog und Übungsauswahl: einklappbarer Filter auf dem Handy, Suche oben, Unterzeilen, gestaffelte Listen
 - [Audit-P0-Fix](Audit-P0-Fix) — Training ohne Profilgewicht abschließbar, Dezimalkomma im Satz-Formular (PR #77)
+- [Audit-Block-1-Designsystem](Audit-Block-1-Designsystem) — einheitliches Designsystem: Basis-Layer entfernt, Rezepte, Flächen-Regel, alle Bereiche migriert (PR #78)
 
 ## Status
 
