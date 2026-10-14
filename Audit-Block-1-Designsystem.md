@@ -11,6 +11,10 @@ Gemerged (`d4925fe`), deployed und live verifiziert. Antwort auf den Mobile-Audi
 - **Alle Bereiche migriert**: Training, Ernährung, Körper, Profil, Login, Dialoge, Analyse, Home.
 - **Schutz gegen Rückfall**: ESLint (`no-restricted-syntax`) verlangt Design-Klassen an Feldern, Labels und `Pressable`.
 
+## Nachbesserung (PR #79)
+
+Bei der Dialog-Prüfung in der Handy-Ansicht gefunden und behoben: Die Button-, Feld- und Chip-Rezepte trugen noch `m-0` (nur gegen die alte Basisregel nötig) und hebelten damit den 12-px-Abstand der Karten aus. Dialoge schrumpften auf ihren schmalsten Inhalt; der Inhalt hat jetzt eine feste Breite bis 28rem, das `<dialog>` hebt die Browser-Maximalbreite auf. Die Überschrift im Produkt-Formular steht jetzt in der Karte.
+
 ## Verweise
 
 - Spec: `docs/superpowers/specs/2026-10-13-einheitliches-designsystem-block1-design.md`
