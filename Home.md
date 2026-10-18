@@ -52,6 +52,7 @@ Progressive Web App, die Training und Ernährung kombiniert. Tech-Stack: React +
 - [Audit-P0-Fix](Audit-P0-Fix) — Training ohne Profilgewicht abschließbar, Dezimalkomma im Satz-Formular (PR #77)
 - [Audit-Block-1-Designsystem](Audit-Block-1-Designsystem) — einheitliches Designsystem: Basis-Layer entfernt, Rezepte, Flächen-Regel, alle Bereiche migriert (PR #78)
 - [Audit-Block-2-Dashboards](Audit-Block-2-Dashboards) — Hero je Tab, Link-Listenkarten, Skeletons, Leerzustände, kompakte Listen (PR #81)
+- [Audit-Block-3a-Saetze](Audit-Block-3a-Saetze) — ehrliche Sätze (Wiederholungen Pflicht), Sätze in der Session korrigieren, deutsche Übungsnamen (PR #82)
 
 ## Status
 
