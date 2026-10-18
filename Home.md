@@ -57,6 +57,7 @@ Progressive Web App, die Training und Ernährung kombiniert. Tech-Stack: React +
 - [Audit-Block-3c-Navigation](Audit-Block-3c-Navigation) — 404-Seite, deutsche Login-Fehler, aria-label (PR #84)
 - [Audit-Block-4a-Datenbank](Audit-Block-4a-Datenbank) — RLS-Initplan, SECURITY-DEFINER-Rechte, FK-Indizes (PR #85, Migration 0014)
 - [Audit-Block-4b-Performance](Audit-Block-4b-Performance) — leichtere Übungsliste, Zeilen begrenzt, Cache-Header (PR #86)
+- [Audit-Block-4c1-PWA](Audit-Block-4c1-PWA) — installierbare Offline-App, Session-Merker und Skeletons statt leerer Seiten (PR #87)
 
 ## Status
 
