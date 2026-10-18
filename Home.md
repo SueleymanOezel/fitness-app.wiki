@@ -55,6 +55,7 @@ Progressive Web App, die Training und Ernährung kombiniert. Tech-Stack: React +
 - [Audit-Block-3a-Saetze](Audit-Block-3a-Saetze) — ehrliche Sätze (Wiederholungen Pflicht), Sätze in der Session korrigieren, deutsche Übungsnamen (PR #82)
 - [Audit-Block-3b-Loeschen](Audit-Block-3b-Loeschen) — Lösch-Bestätigung, Satz löschen, Körper-Datum per id, Ladefehler statt Leerzustand (PR #83)
 - [Audit-Block-3c-Navigation](Audit-Block-3c-Navigation) — 404-Seite, deutsche Login-Fehler, aria-label (PR #84)
+- [Audit-Block-4a-Datenbank](Audit-Block-4a-Datenbank) — RLS-Initplan, SECURITY-DEFINER-Rechte, FK-Indizes (PR #85, Migration 0014)
 
 ## Status
 
