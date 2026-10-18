@@ -58,6 +58,7 @@ Progressive Web App, die Training und Ernährung kombiniert. Tech-Stack: React +
 - [Audit-Block-4a-Datenbank](Audit-Block-4a-Datenbank) — RLS-Initplan, SECURITY-DEFINER-Rechte, FK-Indizes (PR #85, Migration 0014)
 - [Audit-Block-4b-Performance](Audit-Block-4b-Performance) — leichtere Übungsliste, Zeilen begrenzt, Cache-Header (PR #86)
 - [Audit-Block-4c1-PWA](Audit-Block-4c1-PWA) — installierbare Offline-App, Session-Merker und Skeletons statt leerer Seiten (PR #87)
+- [Audit-Block-4c2-Daten-offline](Audit-Block-4c2-Daten-offline) — Daten sofort sichtbar und offline lesbar (PR #88)
 
 ## Status
 
