@@ -15,7 +15,7 @@ Gemerged (`90b054e`), Migration `0014` auf Produktion angewendet und verifiziert
 ## Offen
 
 - **Leaked-Password-Protection** ist eine Auth-Einstellung im Supabase-Dashboard (nicht per SQL), derzeit aus; nach meiner Kenntnis ein Pro-Plan-Feature.
-- Der Performance-Advisor listet noch 5 ungenutzte Indizes (nur Hinweis, Tabellen sind klein) und zeigt `auth_rls_initplan`/unindizierte FKs möglicherweise noch bis zum nächsten Advisor-Lauf.
+- Der Performance-Advisor meldet nach dem Lauf nur noch „Unused Index“ (INFO, 7 Stück, darunter die frisch angelegten, die noch keine Abfrage gesehen haben). `auth_rls_initplan` und die unindizierten Fremdschlüssel sind weg. Alte, nie genutzte Indizes zu entfernen lohnt bei diesen kleinen Tabellen nicht.
 
 ## Einordnung
 
