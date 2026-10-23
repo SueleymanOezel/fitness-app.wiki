@@ -57,3 +57,4 @@
 - [Audit-Block-4c1-PWA](Audit-Block-4c1-PWA)
 - [Audit-Block-4c2-Daten-offline](Audit-Block-4c2-Daten-offline)
 - [Re-Audit-2026-10-18](Re-Audit-2026-10-18)
+- [Re-Audit-2026-10-23-Fixes](Re-Audit-2026-10-23-Fixes)
