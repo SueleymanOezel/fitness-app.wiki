@@ -23,3 +23,14 @@ Aus dem 26/40-Snapshot (`.impeccable/critique/2026-10-18T23-32-05Z__vitaloop-web
 
 ## Bewusst offen
 Zwei Spalten ab 1024 px (mobile-first), RIR-Chips als `radiogroup` (abwählbar, daher Toggle-Buttons), zu einer Karte gebündelte leere Graphen, kontrastschwaches deaktiviertes „Weiter“, Historie mit mehr Infos, verschachtelte Scrollbereiche im Eintrags-Sheet. Ein erneutes Re-Audit steht aus.
+
+## Zweiter Durchgang nach dem Re-Audit 23.10. (26/40)
+
+- **Session (#109):** RIR-Reihe bleibt über der Pausen-Leiste, Häkchen statt Play, „Übung entfernen“ in der offenen Karte.
+- **Eintrags-Sheet (#110):** Suche zuerst und fokussiert, Scannen/Manuell in einer Reihe, Barcode-Nummer eingeklappt, Mengenfeld fokussiert mit Schnellmengen („wie zuletzt 80 g“, 50/100/200 g).
+- **Look (#111):** Schrift Barlow (Text) und Barlow Semi Condensed (Titel, Kennzahlen, Timer), selbst gehostet; Graphfarbe je Bereich (Training Mint, Ernährung Orange, Körper Lila).
+- **Analyse (#112):** „Kurz gesagt“ mit drei Aussagen, eine Übungsauswahl, drei Hauptgraphen + „Mehr Graphen“, kompakte Checkliste beim Anpassen, Einheiten und ganzzahlige kg-Achsen.
+- **Konsistenz und Screenreader (#113):** Primär-Button nach Bedeutung, Profil mit Zurück-Pfeil, eindeutige Namen für Häkchen/Löschen/Verschieben, Karten-Labels als Überschriften.
+- **Kleinigkeiten (#114):** erste Woche ohne „—“ auf Home, Login mit Nutzensatz, Passwortregel und Feldfehlern, Makros = 100 %, Historie ohne Doppelnamen, Leerzustände nennen, was fehlt.
+
+Offen: „Kurz gesagt“ auch für Ernährung/Körper, verschachtelte Scrollbereiche im Eintrags-Sheet. Nächster Schritt: Re-Audit.
