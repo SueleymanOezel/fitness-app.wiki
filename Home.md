@@ -61,6 +61,7 @@ Progressive Web App, die Training und Ernährung kombiniert. Tech-Stack: React +
 - [Audit-Block-4c2-Daten-offline](Audit-Block-4c2-Daten-offline) — Daten sofort sichtbar und offline lesbar (PR #88)
 - [Re-Audit-2026-10-18](Re-Audit-2026-10-18) — Re-Audit 19/40 und die Fixes daraus (Session, Ernährung, Zahlen, Rückblick, Kontrast)
 - [Re-Audit-2026-10-23-Fixes](Re-Audit-2026-10-23-Fixes) — Fixes aus dem 26/40-Audit (Leiste in der Session, Home-Wochenkarte, Zurück-Pfeil, Analyse-Anpassen-Modus)
+- [Re-Audit-2026-10-26](Re-Audit-2026-10-26) — 29/40, Fix-Runde Richtung 36/40 (Titel/Fokus, Begriffe, Training-Abschluss, …)
 - [Runde-2026-10-24](Runde-2026-10-24) — iPhone-Fixes (angemeldet bleiben, Nav), Training schneller, Bereichsfarbe, Fixes aus zwei Re-Audits (27/40)
 
 ## Status
